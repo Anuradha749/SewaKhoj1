@@ -24,7 +24,17 @@
                 </p>
             </div>
 
-            <form action="#" method="GET" class="space-y-5">
+      <form action="{{ route('register.store') }}" method="POST">
+    @csrf
+    @if ($errors->any())
+    <div class="bg-red-100 text-red-700 p-4 rounded-lg mb-5">
+        <ul class="list-disc pl-5">
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
 
                 <!-- Account Type -->
                 <div>
