@@ -7,11 +7,9 @@
 
 <section class="min-h-screen bg-brand-light py-16 px-5 flex items-center">
     <div class="max-w-md w-full mx-auto">
-
         <div class="bg-white rounded-2xl shadow-lg p-8 md:p-10">
 
             <div class="text-center mb-8">
-
                 <a href="/" class="text-3xl font-extrabold text-brand">
                     Sewa<span class="text-gold">Khoj</span>
                 </a>
@@ -23,10 +21,24 @@
                 <p class="text-gray-500 mt-2">
                     Login to your SewaKhoj account.
                 </p>
-
             </div>
 
-            <form action="#" method="GET" class="space-y-6">
+            <form action="{{ route('login.store') }}" method="POST" class="space-y-6">
+                @csrf
+
+                @if ($errors->any())
+                    <div class="bg-red-100 text-red-700 p-4 rounded-lg">
+                        @foreach ($errors->all() as $error)
+                            <p>{{ $error }}</p>
+                        @endforeach
+                    </div>
+                @endif
+
+                @if (session('success'))
+                    <div class="bg-green-100 text-green-700 p-4 rounded-lg">
+                        {{ session('success') }}
+                    </div>
+                @endif
 
                 <!-- Email -->
                 <div>
@@ -37,6 +49,7 @@
                     <input
                         type="email"
                         name="email"
+                        value="{{ old('email') }}"
                         placeholder="Enter your email"
                         required
                         class="w-full border border-gray-200 rounded-lg px-4 py-3 outline-none focus:border-brand focus:ring-2 focus:ring-brand/10"
@@ -45,15 +58,9 @@
 
                 <!-- Password -->
                 <div>
-                    <div class="flex justify-between items-center mb-2">
-                        <label class="block text-sm font-semibold text-gray-700">
-                            Password
-                        </label>
-
-                        <a href="#" class="text-sm text-brand font-semibold hover:underline">
-                            Forgot Password?
-                        </a>
-                    </div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        Password
+                    </label>
 
                     <input
                         type="password"
@@ -69,6 +76,7 @@
                     <input
                         type="checkbox"
                         name="remember"
+                        value="1"
                         class="accent-brand"
                     >
 
@@ -84,7 +92,6 @@
                 >
                     Login to Account
                 </button>
-
             </form>
 
             <div class="text-center mt-7">
@@ -97,7 +104,6 @@
             </div>
 
         </div>
-
     </div>
 </section>
 
