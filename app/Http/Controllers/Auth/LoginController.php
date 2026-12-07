@@ -16,10 +16,35 @@ class LoginController extends Controller
         ]);
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
+
+            $user = Auth::user();
+
+            // Block inactive service providers
+            if (
+                $user->account_type === 'service_provider' &&
+                $user->status === 'inactive'
+            ) {
+                Auth::logout();
+
+                return back()->withErrors([
+                    'email' => 'Your provider account has been deactivated. Please contact the administrator.',
+                ])->onlyInput('email');
+            }
+
             $request->session()->regenerate();
 
-            return redirect()->intended('/admin/dashboard')
-                ->with('success', 'Login successful!');
+            if ($user->account_type === 'service_provider') {
+                return redirect()->route('provider.dashboard')
+                    ->with('success', 'Welcome, Service Provider!');
+            }
+
+            if ($user->account_type === 'admin') {
+                return redirect()->route('admin.dashboard')
+                    ->with('success', 'Welcome, Admin!');
+            }
+
+            return redirect()->route('user.dashboard')
+                ->with('success', 'Welcome to SewaKhoj!');
         }
 
         return back()->withErrors([

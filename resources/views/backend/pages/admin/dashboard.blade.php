@@ -1,4 +1,3 @@
-
 @extends('backend.layout.admin')
 
 @section('title', 'Admin Dashboard | SewaKhoj')
@@ -16,30 +15,37 @@
     </p>
 </div>
 
+<!-- SUCCESS MESSAGE -->
+@if(session('success'))
+    <div class="mb-6 bg-green-100 text-green-700 p-4 rounded-lg">
+        {{ session('success') }}
+    </div>
+@endif
+
 <!-- STATISTICS -->
 <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-10">
 
     <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
         <p class="text-gray-500 text-sm">Total Users</p>
-        <h3 class="text-3xl font-extrabold text-brand mt-3">1,250</h3>
+        <h3 class="text-3xl font-extrabold text-brand mt-3">{{ $totalUsers }}</h3>
         <p class="text-xs text-gray-400 mt-2">Registered customers</p>
     </div>
 
     <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
         <p class="text-gray-500 text-sm">Service Providers</p>
-        <h3 class="text-3xl font-extrabold text-brand mt-3">320</h3>
+        <h3 class="text-3xl font-extrabold text-brand mt-3">{{ $totalProviders }}</h3>
         <p class="text-xs text-gray-400 mt-2">Provider accounts</p>
     </div>
 
     <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
         <p class="text-gray-500 text-sm">Total Services</p>
-        <h3 class="text-3xl font-extrabold text-brand mt-3">185</h3>
+        <h3 class="text-3xl font-extrabold text-brand mt-3">{{ $totalServices }}</h3>
         <p class="text-xs text-gray-400 mt-2">Published service listings</p>
     </div>
 
     <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
         <p class="text-gray-500 text-sm">Categories</p>
-        <h3 class="text-3xl font-extrabold text-brand mt-3">12</h3>
+        <h3 class="text-3xl font-extrabold text-brand mt-3">{{ $totalCategories }}</h3>
         <p class="text-xs text-gray-400 mt-2">Available service categories</p>
     </div>
 
@@ -47,35 +53,29 @@
 
 <!-- QUICK ACTIONS -->
 <div class="mb-10">
-    <h2 class="text-xl font-bold text-gray-900 mb-5">
-        Quick Actions
-    </h2>
+    <h2 class="text-xl font-bold text-gray-900 mb-5">Quick Actions</h2>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
 
-        <a href="#users"
-           class="bg-white p-5 rounded-xl border border-gray-200 hover:border-brand hover:shadow-md transition">
+        <a href="#users" class="bg-white p-5 rounded-xl border border-gray-200 hover:border-brand hover:shadow-md transition">
             <span class="text-2xl">👥</span>
             <h3 class="font-bold mt-3">Manage Users</h3>
             <p class="text-sm text-gray-500 mt-1">View and manage accounts</p>
         </a>
 
-        <a href="#providers"
-           class="bg-white p-5 rounded-xl border border-gray-200 hover:border-brand hover:shadow-md transition">
+        <a href="#providers" class="bg-white p-5 rounded-xl border border-gray-200 hover:border-brand hover:shadow-md transition">
             <span class="text-2xl">🛠️</span>
             <h3 class="font-bold mt-3">Manage Providers</h3>
             <p class="text-sm text-gray-500 mt-1">Manage service professionals</p>
         </a>
 
-        <a href="#services"
-           class="bg-white p-5 rounded-xl border border-gray-200 hover:border-brand hover:shadow-md transition">
+        <a href="#services" class="bg-white p-5 rounded-xl border border-gray-200 hover:border-brand hover:shadow-md transition">
             <span class="text-2xl">📋</span>
             <h3 class="font-bold mt-3">Manage Services</h3>
             <p class="text-sm text-gray-500 mt-1">Manage service listings</p>
         </a>
 
-        <a href="#categories"
-           class="bg-white p-5 rounded-xl border border-gray-200 hover:border-brand hover:shadow-md transition">
+        <a href="#categories" class="bg-white p-5 rounded-xl border border-gray-200 hover:border-brand hover:shadow-md transition">
             <span class="text-2xl">📂</span>
             <h3 class="font-bold mt-3">Manage Categories</h3>
             <p class="text-sm text-gray-500 mt-1">Organise service categories</p>
@@ -87,16 +87,9 @@
 <!-- USERS TABLE -->
 <section id="users" class="bg-white rounded-xl shadow-sm border border-gray-100 mb-8">
 
-    <div class="p-6 flex flex-wrap justify-between items-center gap-3">
-        <div>
-            <h2 class="text-xl font-bold">Manage Users</h2>
-            <p class="text-sm text-gray-500 mt-1">Registered customer accounts</p>
-        </div>
-
-        <button type="button"
-                class="bg-brand text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-brand-dark">
-            + Add User
-        </button>
+    <div class="p-6">
+        <h2 class="text-xl font-bold">Manage Users</h2>
+        <p class="text-sm text-gray-500 mt-1">Registered customer accounts</p>
     </div>
 
     <div class="overflow-x-auto">
@@ -112,31 +105,43 @@
             </thead>
 
             <tbody class="divide-y divide-gray-100">
-                <tr>
-                    <td class="px-6 py-4 font-semibold">Ram Sharma</td>
-                    <td class="px-6 py-4">ram@example.com</td>
-                    <td class="px-6 py-4">Normal User</td>
-                    <td class="px-6 py-4">
-                        <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs">Active</span>
-                    </td>
-                    <td class="px-6 py-4 whitespace-nowrap">
-                        <button type="button" class="text-brand font-semibold mr-3">Edit</button>
-                        <button type="button" class="text-red-600 font-semibold">Delete</button>
-                    </td>
-                </tr>
+                @forelse($users as $user)
+                    <tr>
+                        <td class="px-6 py-4 font-semibold">
+                            {{ $user->name }}
+                        </td>
 
-                <tr>
-                    <td class="px-6 py-4 font-semibold">Sita Thapa</td>
-                    <td class="px-6 py-4">sita@example.com</td>
-                    <td class="px-6 py-4">Normal User</td>
-                    <td class="px-6 py-4">
-                        <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs">Active</span>
-                    </td>
-                    <td class="px-6 py-4 whitespace-nowrap">
-                        <button type="button" class="text-brand font-semibold mr-3">Edit</button>
-                        <button type="button" class="text-red-600 font-semibold">Delete</button>
-                    </td>
-                </tr>
+                        <td class="px-6 py-4">
+                            {{ $user->email }}
+                        </td>
+
+                        <td class="px-6 py-4">Normal User</td>
+
+                        <td class="px-6 py-4">
+                            {{ ucfirst($user->status ?? 'active') }}
+                        </td>
+
+                        <td class="px-6 py-4">
+                            <form action="{{ route('admin.users.destroy', $user->id) }}"
+                                  method="POST"
+                                  onsubmit="return confirm('Are you sure you want to delete this customer?');">
+                                @csrf
+                                @method('DELETE')
+
+                                <button type="submit"
+                                        class="bg-red-100 text-red-700 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-red-200">
+                                    Delete
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="5" class="px-6 py-6 text-center text-gray-500">
+                            No registered customers found.
+                        </td>
+                    </tr>
+                @endforelse
             </tbody>
         </table>
     </div>
@@ -145,16 +150,9 @@
 <!-- PROVIDERS TABLE -->
 <section id="providers" class="bg-white rounded-xl shadow-sm border border-gray-100 mb-8">
 
-    <div class="p-6 flex flex-wrap justify-between items-center gap-3">
-        <div>
-            <h2 class="text-xl font-bold">Manage Service Providers</h2>
-            <p class="text-sm text-gray-500 mt-1">Provider profiles and approval status</p>
-        </div>
-
-        <button type="button"
-                class="bg-brand text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-brand-dark">
-            + Add Provider
-        </button>
+    <div class="p-6">
+        <h2 class="text-xl font-bold">Manage Service Providers</h2>
+        <p class="text-sm text-gray-500 mt-1">Provider profiles and account status</p>
     </div>
 
     <div class="overflow-x-auto">
@@ -170,31 +168,59 @@
             </thead>
 
             <tbody class="divide-y divide-gray-100">
-                <tr>
-                    <td class="px-6 py-4 font-semibold">Hari Electrician</td>
-                    <td class="px-6 py-4">hari@example.com</td>
-                    <td class="px-6 py-4">Electrical Work</td>
-                    <td class="px-6 py-4">
-                        <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs">Approved</span>
-                    </td>
-                    <td class="px-6 py-4 whitespace-nowrap">
-                        <button type="button" class="text-brand font-semibold mr-3">Edit</button>
-                        <button type="button" class="text-red-600 font-semibold">Delete</button>
-                    </td>
-                </tr>
+                @forelse($providers as $provider)
+                    <tr>
+                        <td class="px-6 py-4 font-semibold">
+                            {{ $provider->name }}
+                        </td>
 
-                <tr>
-                    <td class="px-6 py-4 font-semibold">Maya Cleaning</td>
-                    <td class="px-6 py-4">maya@example.com</td>
-                    <td class="px-6 py-4">Cleaning</td>
-                    <td class="px-6 py-4">
-                        <span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-xs">Pending</span>
-                    </td>
-                    <td class="px-6 py-4 whitespace-nowrap">
-                        <button type="button" class="text-brand font-semibold mr-3">Edit</button>
-                        <button type="button" class="text-red-600 font-semibold">Delete</button>
-                    </td>
-                </tr>
+                        <td class="px-6 py-4">
+                            {{ $provider->email }}
+                        </td>
+
+                        <td class="px-6 py-4">
+                            {{ $provider->services->pluck('category')->unique()->implode(', ') ?: 'No services listed' }}
+                        </td>
+
+                        <td class="px-6 py-4">
+                            <span class="px-3 py-1 rounded-full text-xs
+                                {{ ($provider->status ?? 'active') === 'active' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700' }}">
+                                {{ ucfirst($provider->status ?? 'active') }}
+                            </span>
+                        </td>
+
+                        <td class="px-6 py-4">
+                            <div class="flex flex-col gap-2">
+
+                                <a href="{{ route('admin.providers.show', $provider->id) }}"
+                                   class="bg-blue-100 text-blue-700 px-4 py-2 rounded-lg text-sm font-semibold text-center hover:bg-blue-200">
+                                    View Details
+                                </a>
+
+                                <form action="{{ route('admin.providers.toggle-status', $provider->id) }}"
+                                      method="POST"
+                                      onsubmit="return confirm('Are you sure you want to change this provider status?');">
+
+                                    @csrf
+                                    @method('PATCH')
+
+                                    <button type="submit"
+                                            class="w-full px-4 py-2 rounded-lg text-sm font-semibold
+                                            {{ ($provider->status ?? 'active') === 'active' ? 'bg-red-100 text-red-700 hover:bg-red-200' : 'bg-green-100 text-green-700 hover:bg-green-200' }}">
+                                        {{ ($provider->status ?? 'active') === 'active' ? 'Deactivate' : 'Activate' }}
+                                    </button>
+                                </form>
+
+                            </div>
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="5" class="px-6 py-6 text-center text-gray-500">
+                            No registered service providers found.
+                        </td>
+                    </tr>
+                @endforelse
             </tbody>
         </table>
     </div>
@@ -203,16 +229,9 @@
 <!-- SERVICES TABLE -->
 <section id="services" class="bg-white rounded-xl shadow-sm border border-gray-100 mb-8">
 
-    <div class="p-6 flex flex-wrap justify-between items-center gap-3">
-        <div>
-            <h2 class="text-xl font-bold">Manage Services</h2>
-            <p class="text-sm text-gray-500 mt-1">Services listed on SewaKhoj</p>
-        </div>
-
-        <button type="button"
-                class="bg-brand text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-brand-dark">
-            + Add Service
-        </button>
+    <div class="p-6">
+        <h2 class="text-xl font-bold">Manage Services</h2>
+        <p class="text-sm text-gray-500 mt-1">Services listed on SewaKhoj</p>
     </div>
 
     <div class="overflow-x-auto">
@@ -223,36 +242,38 @@
                     <th class="px-6 py-4">Category</th>
                     <th class="px-6 py-4">Provider</th>
                     <th class="px-6 py-4">Status</th>
-                    <th class="px-6 py-4">Actions</th>
                 </tr>
             </thead>
 
             <tbody class="divide-y divide-gray-100">
-                <tr>
-                    <td class="px-6 py-4 font-semibold">Home Pipe Repair</td>
-                    <td class="px-6 py-4">Plumbing</td>
-                    <td class="px-6 py-4">Ram Plumbing</td>
-                    <td class="px-6 py-4">
-                        <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs">Published</span>
-                    </td>
-                    <td class="px-6 py-4 whitespace-nowrap">
-                        <button type="button" class="text-brand font-semibold mr-3">Edit</button>
-                        <button type="button" class="text-red-600 font-semibold">Delete</button>
-                    </td>
-                </tr>
+                @forelse($services as $service)
+                    <tr>
+                        <td class="px-6 py-4 font-semibold">
+                            {{ $service->title }}
+                        </td>
 
-                <tr>
-                    <td class="px-6 py-4 font-semibold">House Cleaning</td>
-                    <td class="px-6 py-4">Cleaning</td>
-                    <td class="px-6 py-4">Maya Cleaning</td>
-                    <td class="px-6 py-4">
-                        <span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-xs">Pending</span>
-                    </td>
-                    <td class="px-6 py-4 whitespace-nowrap">
-                        <button type="button" class="text-brand font-semibold mr-3">Edit</button>
-                        <button type="button" class="text-red-600 font-semibold">Delete</button>
-                    </td>
-                </tr>
+                        <td class="px-6 py-4">
+                            {{ $service->category }}
+                        </td>
+
+                        <td class="px-6 py-4">
+                            {{ $service->user->name ?? 'Unknown Provider' }}
+                        </td>
+
+                        <td class="px-6 py-4">
+                            <span class="px-3 py-1 rounded-full text-xs
+                                {{ $service->status === 'active' ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700' }}">
+                                {{ ucfirst($service->status) }}
+                            </span>
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="4" class="px-6 py-6 text-center text-gray-500">
+                            No services found.
+                        </td>
+                    </tr>
+                @endforelse
             </tbody>
         </table>
     </div>
@@ -261,16 +282,9 @@
 <!-- CATEGORIES TABLE -->
 <section id="categories" class="bg-white rounded-xl shadow-sm border border-gray-100 mb-8">
 
-    <div class="p-6 flex flex-wrap justify-between items-center gap-3">
-        <div>
-            <h2 class="text-xl font-bold">Manage Categories</h2>
-            <p class="text-sm text-gray-500 mt-1">Organise available service categories</p>
-        </div>
-
-        <button type="button"
-                class="bg-brand text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-brand-dark">
-            + Add Category
-        </button>
+    <div class="p-6">
+        <h2 class="text-xl font-bold">Manage Categories</h2>
+        <p class="text-sm text-gray-500 mt-1">Organise available service categories</p>
     </div>
 
     <div class="overflow-x-auto">
@@ -278,32 +292,38 @@
             <thead class="bg-gray-50 text-gray-500">
                 <tr>
                     <th class="px-6 py-4">Category Name</th>
-                    <th class="px-6 py-4">Description</th>
+                    <th class="px-6 py-4">Number of Services</th>
                     <th class="px-6 py-4">Status</th>
                     <th class="px-6 py-4">Actions</th>
                 </tr>
             </thead>
 
             <tbody class="divide-y divide-gray-100">
-                <tr>
-                    <td class="px-6 py-4 font-semibold">Plumbing</td>
-                    <td class="px-6 py-4">Pipe repairs and installations</td>
-                    <td class="px-6 py-4">Active</td>
-                    <td class="px-6 py-4 whitespace-nowrap">
-                        <button type="button" class="text-brand font-semibold mr-3">Edit</button>
-                        <button type="button" class="text-red-600 font-semibold">Delete</button>
-                    </td>
-                </tr>
+                @forelse($categories as $category)
+                    <tr>
+                        <td class="px-6 py-4 font-semibold">
+                            {{ $category->category }}
+                        </td>
 
-                <tr>
-                    <td class="px-6 py-4 font-semibold">Cleaning</td>
-                    <td class="px-6 py-4">Home and office cleaning</td>
-                    <td class="px-6 py-4">Active</td>
-                    <td class="px-6 py-4 whitespace-nowrap">
-                        <button type="button" class="text-brand font-semibold mr-3">Edit</button>
-                        <button type="button" class="text-red-600 font-semibold">Delete</button>
-                    </td>
-                </tr>
+                        <td class="px-6 py-4">
+                            {{ \App\Models\Service::where('category', $category->category)->count() }}
+                        </td>
+
+                        <td class="px-6 py-4">
+                            <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs">
+                                Active
+                            </span>
+                        </td>
+
+                        <td class="px-6 py-4">-</td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="4" class="px-6 py-6 text-center text-gray-500">
+                            No categories found.
+                        </td>
+                    </tr>
+                @endforelse
             </tbody>
         </table>
     </div>
